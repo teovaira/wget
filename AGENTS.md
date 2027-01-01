@@ -1,7 +1,6 @@
 # AGENTS.md
 
-`wget` is a command-line download and website mirroring tool written in Rust. The commands below
-work once the project skeleton (ROADMAP step 0.1) is in place.
+`wget` is a command-line download and website mirroring tool written in Rust.
 
 ## Setup
 
