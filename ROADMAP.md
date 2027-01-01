@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 4.3 |
+| **Version** | 4.4 |
 | **Status** | the team's answers are in; one point is still open (§8) |
 
 The team's plan: how we set up, share the work and build it (Rust, GitHub, tests first). This file
@@ -379,7 +379,8 @@ The speed is the average since the start, so it never jumps above the limit.
 
 **Across areas**
 - Only `fetch::save` writes downloaded bytes, so the speed limit works everywhere.
-- `save` calls `wait_for` **before** it reports bytes to `progress`.
+- `save` calls `wait_for` **before** it reports to `progress`. `ProgressSink::update` gets the total
+  bytes received so far, not the size of the last piece.
 - One `RateLimiter` is shared by all downloads of a run.
 - The crawl asks `Filter::allows` for every link except the first page.
 
