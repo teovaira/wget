@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | 4.5 |
-| **Status** | the team's answers are in; two points are still open (§8) |
+| **Version** | 4.6 |
+| **Status** | the team's answers are in; three points are still open (§8) |
 
 The team's plan: how we set up, share the work and build it (Rust, GitHub, tests first). This file
 is committed with the code; Theo keeps it and changes it through a PR. §8 lists what is still
@@ -133,6 +133,9 @@ program itself for `-B`).
 | `cssparser` | 0.38 | default | reading CSS |
 | `wiremock`, `assert_cmd`, `predicates`, `tempfile` | 0.6, 2.2, 3.1, 3 | default | tests only |
 
+`cargo audit` warns that `chrono` is unmaintained (RUSTSEC-2026-0543). It is a maintenance notice,
+not a vulnerability, and we keep the crate.
+
 ---
 
 ## 3. Folder structure
@@ -149,6 +152,7 @@ wget/
 ├── CONTRIBUTING.md         Theo   (the rules of §1 and §7)
 ├── CHANGELOG.md            Theo   (what each phase added)
 ├── AGENTS.md               Theo   (build, test and run commands)
+├── PRD.md                  Theo   (product requirements)
 ├── ROADMAP.md              Theo   (this file)
 ├── src/
 │   ├── main.rs             D   starts the program, sets the exit code
@@ -485,11 +489,11 @@ Step 0.1 merges first. The other three then run side by side.
 | `LICENSE` | the MIT license text, with the year and the four names |
 | `CONTRIBUTING.md` | how to work here: the test-first cycle, commits, branches, PRs, Definition of Done |
 | `CHANGELOG.md` | an `Unreleased` section |
-| `src/lib.rs` | lists every module; starts with `#![allow(unused)]` |
+| `src/lib.rs` | lists every module; starts with `#![allow(unused_variables)]` |
 | `src/config.rs`, `src/error.rs`, `src/mirror/types.rs` | the shared types of §4.2, §4.3 and §4.4, complete |
 | every other file in `src/` | a `//!` comment and each signature of §4 as a stub |
 | `src/main.rs` | an empty `main` (Efi fills it in 0.3) |
-| `tests/common/mod.rs` | the signatures of §4.7 as stubs (Marios fills them in 0.4); starts with `#![allow(unused)]`, which stays, because each test file uses only some helpers |
+| `tests/common/mod.rs` | the signatures of §4.7 as stubs (Marios fills them in 0.4); starts with `#![allow(dead_code, unused_variables)]`; `dead_code` stays, because each test file uses only some helpers |
 | `tests/single.rs` | a `//!` comment and `mod common;`, so the stubs get compiled |
 | the other files in `tests/` | a `//!` comment only |
 
@@ -561,7 +565,7 @@ D: relative paths between two files.
 | 3.2 | A | `test/background-combinations` | `-B` with `-i` and with `--mirror`, on the real program ✅ |
 | 3.3 | C | `test/crawl-rate-limit` | `--rate-limit` while mirroring, on the real program ✅ |
 | 3.4 | each owner | `fix/scope-short-name` | run your own checks of §6 with `./wget`; for each failure a test, then the fix ✅ |
-| 3.5 | Theo | `chore/scaffold-remove-allow` | delete `#![allow(unused)]`; owners fix what `clippy` then shows ✅ |
+| 3.5 | Theo | `chore/scaffold-remove-allow` | delete `#![allow(unused_variables)]` from `src/lib.rs`; owners fix what `clippy` then shows ✅ |
 | 3.6 | Theo | `docs/repo-readme-final` | README, CONTRIBUTING and CHANGELOG final, checked by all ✅ |
 | 3.7 | all four | | build `./wget`, then run every check of §6 in order, in an empty folder outside the repo |
 | 3.8 | Theo | `develop` into `main` | in the repository settings turn on **Allow merge commits**; the team reviews the PR together; merge with **Create a merge commit**. **Once.** |
@@ -655,4 +659,5 @@ A step is done when:
 | Question | Recommendation | Decides |
 |---|---|---|
 | Who takes which area? | keep the current plan until the team changes it | team |
-| How does the crawl avoid requesting a redirect target twice? Settle before step 1.3. | the crawl gets to check each redirect before it is followed | Theo, Marios |
+| How does the crawl check a redirect before it is followed, so that no target is requested twice and none leads to another host or to a rejected or excluded address? Settle before step 1.3. | the crawl gets to check each redirect; this probably changes `new_client` or `open` | Theo, Marios |
+| Proposed rules for §4.6: names taken from addresses, who calls `finish`, failures with `-i`, `convert` once per file. | agree on each before the first step it touches (1.1, 1.2, 2.4, 2.7) | team |
