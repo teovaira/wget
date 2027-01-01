@@ -74,4 +74,20 @@ mod tests {
             "the download stopped early: 40 of 100 bytes received"
         );
     }
+
+    #[test]
+    fn only_a_file_error_has_a_source() {
+        let file_error = WgetError::Io {
+            path: PathBuf::from("file"),
+            source: std::io::Error::other("disk full"),
+        };
+        let usage_error = WgetError::Usage(String::new());
+
+        let sources = (
+            std::error::Error::source(&file_error).map(ToString::to_string),
+            std::error::Error::source(&usage_error).map(ToString::to_string),
+        );
+
+        assert_eq!(sources, (Some("disk full".to_string()), None));
+    }
 }
