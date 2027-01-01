@@ -1,0 +1,59 @@
+//! The one error type of the program, so that every failure can be passed up and reported the
+//! same way.
+
+use std::fmt;
+use std::path::PathBuf;
+
+use reqwest::StatusCode;
+
+/// Everything that can stop a download or a mirror.
+#[derive(Debug)]
+pub enum WgetError {
+    /// The flags or their values are wrong.
+    Usage(String),
+    /// A file or folder cannot be read or written.
+    Io {
+        /// The file or folder concerned.
+        path: PathBuf,
+        /// What the system reported.
+        source: std::io::Error,
+    },
+    /// The server cannot be reached or the connection failed.
+    Network(String),
+    /// The server answered with a status other than 200.
+    BadStatus(StatusCode),
+    /// The download stopped before all the announced bytes arrived.
+    Incomplete {
+        /// Bytes the server announced.
+        expected: u64,
+        /// Bytes that arrived.
+        received: u64,
+    },
+    /// A page cannot be read or rewritten.
+    Html(String),
+}
+
+impl fmt::Display for WgetError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Usage(message) => write!(f, "{message}"),
+            Self::Io { path, source } => write!(f, "{}: {source}", path.display()),
+            Self::Network(message) => write!(f, "network error: {message}"),
+            Self::BadStatus(status) => write!(f, "the server answered {status}"),
+            Self::Incomplete { expected, received } => write!(
+                f,
+                "the download stopped early: {received} of {expected} bytes received"
+            ),
+            Self::Html(message) => write!(f, "cannot process the page: {message}"),
+        }
+    }
+}
+
+impl std::error::Error for WgetError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::Io { source, .. } => Some(source),
+            _ => None,
+        }
+    }
+}
