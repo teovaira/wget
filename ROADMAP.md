@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | 4.4 |
-| **Status** | the team's answers are in; one point is still open (§8) |
+| **Version** | 4.5 |
+| **Status** | the team's answers are in; two points are still open (§8) |
 
 The team's plan: how we set up, share the work and build it (Rust, GitHub, tests first). This file
 is committed with the code; Theo keeps it and changes it through a PR. §8 lists what is still
@@ -655,3 +655,4 @@ A step is done when:
 | Question | Recommendation | Decides |
 |---|---|---|
 | Who takes which area? | keep the current plan until the team changes it | team |
+| How does the crawl avoid requesting a redirect target twice? Settle before step 1.3. | the crawl gets to check each redirect before it is followed | Theo, Marios |
