@@ -1,7 +1,7 @@
 //! The library behind the `wget` program. It holds all the logic, so that `main` stays a thin
 //! entry point and every part can be tested on its own.
 
-#![allow(unused)]
+#![allow(unused_variables)]
 
 pub mod app;
 pub mod background;

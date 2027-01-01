@@ -1,6 +1,6 @@
 //! Helpers shared by the end-to-end tests: running the program and serving a local test website.
 
-#![allow(unused)]
+#![allow(dead_code, unused_variables)]
 
 use std::path::Path;
 use std::process::Output;
