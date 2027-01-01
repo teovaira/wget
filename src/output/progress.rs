@@ -3,7 +3,7 @@
 
 /// Something that is told how a download advances.
 pub trait ProgressSink: Send {
-    /// Reports the bytes received.
+    /// Reports how many bytes have been received so far in total, not the size of the last piece.
     fn update(&mut self, received: u64);
 
     /// Reports that the download has ended.
