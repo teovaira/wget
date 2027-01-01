@@ -57,3 +57,21 @@ impl std::error::Error for WgetError {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn incomplete_message_gives_received_then_expected() {
+        let error = WgetError::Incomplete {
+            expected: 100,
+            received: 40,
+        };
+
+        assert_eq!(
+            error.to_string(),
+            "the download stopped early: 40 of 100 bytes received"
+        );
+    }
+}
